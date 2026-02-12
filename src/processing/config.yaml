@@ -1,0 +1,112 @@
+paths:
+  project_root: "../.."      # relative to this config file
+  raw_dir: "data/raw"
+  meta_path: "src/data/Injections_Sessions.csv"
+  processed_dir: "data/processed"
+  data_root: "src/data"
+
+processing:
+  n_trials: 75
+  min_trials_required: 10
+
+lick_raster:
+  windowlength_s: 18
+  pre_s: 5
+
+temperature_traces:
+  pre_samples: 5000
+  post_samples: 12500
+
+rates:
+  start_ms: 0
+  end_ms: 2000
+# config.yaml - Processing configuration
+data_root: "F:/Leva_etal_Behaviour/data"    # root folder containing raw/ and processed/
+raw_subdir: "raw"
+processed_subdir: "processed"
+
+# If you have a metadata file (optional), script will try to read it first:
+# Supported names: meta.csv, meta.xlsx (first sheet)
+metadata_filenames:
+  - "meta.csv"
+  - "meta.xlsx"
+
+# Lick raster window (units: seconds). If time array is seconds, these will be converted to samples automatically.
+lick_raster:
+  windowlength_s: 18.0  # total length of raster window
+  pre_s: 5.0            # seconds before stimulus onset included in raster
+
+# Temperature trace extraction window around stimulus (units: samples if use_samples=true, otherwise seconds)
+temp_trace:
+  pre_s: 5.0    # seconds before onset (converted to samples)
+  post_s: 12.5  # seconds after onset (converted to samples)
+
+# Saving options
+save:
+  save_npy: true             # save numpy arrays
+  save_raster_png: false     # optional QC plots (disabled by default)
+
+# Speed / parallelism
+parallel:
+  enabled: true
+  max_workers: 10   # default number of parallel processes; set to cpu_count() or smaller
+
+# Processing guards
+processing:
+  min_intertrial_samples: 10   # minimal samples between distinct peaks (passed to detect_peaks if you want)
+  min_trials_required: 1       # if session has fewer than this many valid trials, file flagged/skipped
+  
+exclude: ['JPO-002298','JPCM-06670'] 
+  
+
+
+connectivity:
+  resolution: 10
+  manifest_file: "connectivity/mouse_connectivity_manifest.json"
+
+sharp_track:
+  structure_tree: "structure_tree_safe_2017.csv"
+  annotation_volume: "annotation_volume_10um_by_index.npy"
+
+
+# File name templates (output)
+filenames:
+  rates_file: "rates.npy"          # saved per session: contains numeric array of rates returned by calculate_rates()
+  firstlick_file: "firstlick_latency.npy"
+  lick_raster_file: "lick_raster.npy"
+  temp_traces_file: "temp_traces.npy"
+  session_df: "session_dataframe.csv"  # aggregated per-run dataframe saved under processed root
+
+# Safety
+overwrite_existing_processed_sessions: false  # if false: processed sessions are skipped
+
+
+plotting:
+  lick_raster:
+    figsize: [4, 1.7]
+    xlim: [3000, 15000]
+    stim_line: 5000
+    max_trials: 50
+
+  colors:
+    blue: [0, 0.0032, 0.6471]
+    red: [0.8784, 0.0863, 0.1686]
+    black: black
+
+  style:
+    marker_size: 0.1
+    dpi: 300
+    font_family: Arial
+    font_size: 7
+    
+  axes:
+    linewidth: 0.5
+    labelsize: 7
+    error_capsize: 3
+    tick_width: 1
+
+    
+  lines:
+    linewidth: 0.5
+
+
